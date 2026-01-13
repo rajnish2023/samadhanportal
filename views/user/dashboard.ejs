@@ -1,0 +1,25 @@
+<%- include('../layout/header',{title:'User Dashboard'}) %>
+<%- include('../layout/sidebar') %>
+
+<div class="main">
+  <h3>Welcome, <%= user.name %> 👋</h3>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card status-card pending p-4">
+        <h5>KYC Status</h5>
+        <p><%= user.kycStatus %></p>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card p-4">
+        <h5>Complete Your KYC</h5>
+        <p>Finish KYC to unlock all services</p>
+        <a href="/kyc/form" class="btn btn-primary">Start KYC</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../layout/footer') %>

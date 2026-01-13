@@ -1,0 +1,71 @@
+<%- include('../layout/header',{title:'Admin Dashboard'}) %>
+<%- include('../layout/sidebar') %>
+
+<div class="main">
+  <h3>Admin Dashboard</h3>
+
+  <div class="mb-3">
+    <label>Filter by Status:</label>
+    <select id="filterStatus" class="form-control" onchange="filterStatus()">
+      <option value="">All</option>
+      <option value="pending">Pending</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+    </select>
+  </div>
+
+  <table class="table table-bordered" id="kycTable">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Status</th>
+        <th>View / Files</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% kycs.forEach(k=>{ %>
+        <tr data-status="<%= k.status %>">
+          <td><%= k.user.name %></td>
+          <td><span class="badge <%= k.status==='pending'?'bg-warning':k.status==='approved'?'bg-success':'bg-danger'%>"><%= k.status %></span></td>
+          <td>
+            <% if(k.profilePhoto){ %>
+              <a href="/uploads/profile/<%= k.profilePhoto %>" target="_blank">Profile</a>
+            <% } %>
+            <% if(k.achievements && k.achievements.length){ %>
+              <br>
+              <% k.achievements.forEach(a=>{ a.photos.forEach(p=>{ %>
+                <a href="/uploads/achievements/<%= p %>" target="_blank">Achievement</a> 
+              <% }) }) %>
+            <% } %>
+          </td>
+          <td>
+            <% if(k.status==='pending'){ %>
+              <form action="/admin/kyc/<%= k._id %>/approve" method="POST" style="display:inline;">
+                <button class="btn btn-success btn-sm">Approve</button>
+              </form>
+              <form action="/admin/kyc/<%= k._id %>/reject" method="POST" style="display:inline;">
+                <button class="btn btn-danger btn-sm">Reject</button>
+              </form>
+            <% } else { %>
+              N/A
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layout/footer') %>
+
+<script>
+function filterStatus(){
+  const val = document.getElementById('filterStatus').value;
+  const rows = document.querySelectorAll('#kycTable tbody tr');
+  rows.forEach(row=>{
+    if(val===''){ row.style.display=''; }
+    else { row.style.display = row.dataset.status===val ? '' : 'none'; }
+  });
+}
+</script>

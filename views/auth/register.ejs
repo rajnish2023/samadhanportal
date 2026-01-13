@@ -1,0 +1,147 @@
+<%- include('../layout/header', { title: 'Register' }) %>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+  }
+
+  .auth-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+
+  .form-control {
+    height: 48px;
+    border-radius: 10px;
+  }
+
+  .form-control:focus {
+    border-color: #667eea;
+    box-shadow: none;
+  }
+
+  .error-text {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .auth-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    height: 48px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .auth-btn:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+  <div class="auth-card">
+
+    <h3 class="text-center mb-2">Create Account 🚀</h3>
+    <p class="text-center text-muted mb-4">
+      Register to start your KYC process
+    </p>
+
+    <form id="registerForm" action="/auth/register" method="POST" novalidate>
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" id="name" class="form-control" placeholder="Enter your full name">
+        <div class="error-text" id="nameError"></div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" id="email" class="form-control" placeholder="example@email.com">
+        <div class="error-text" id="emailError"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" id="password" class="form-control" placeholder="Minimum 6 characters">
+        <div class="error-text" id="passwordError"></div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" name="confirmPassword" id="confirmPassword" class="form-control" placeholder="Re-enter password">
+        <div class="error-text" id="confirmPasswordError"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 auth-btn">
+        Register
+      </button>
+
+      <p class="text-center mt-3">
+        Already have an account?
+        <a href="/auth/login">Login</a>
+      </p>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('registerForm');
+  const nameField = document.getElementById('name');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+
+  form.addEventListener('submit', function (e) {
+    let valid = true;
+
+    document.getElementById('nameError').innerText = '';
+    document.getElementById('emailError').innerText = '';
+    document.getElementById('passwordError').innerText = '';
+    document.getElementById('confirmPasswordError').innerText = '';
+
+    if (!nameField.value.trim()) {
+      document.getElementById('nameError').innerText = 'Full name is required';
+      valid = false;
+    }
+
+    if (!email.value.trim()) {
+      document.getElementById('emailError').innerText = 'Email is required';
+      valid = false;
+    } else if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+      document.getElementById('emailError').innerText = 'Enter valid email address';
+      valid = false;
+    }
+
+    if (!password.value.trim()) {
+      document.getElementById('passwordError').innerText = 'Password is required';
+      valid = false;
+    } else if (password.value.length < 6) {
+      document.getElementById('passwordError').innerText = 'Minimum 6 characters required';
+      valid = false;
+    }
+
+    if (!confirmPassword.value.trim()) {
+      document.getElementById('confirmPasswordError').innerText = 'Confirm password is required';
+      valid = false;
+    } else if (password.value !== confirmPassword.value) {
+      document.getElementById('confirmPasswordError').innerText = 'Passwords do not match';
+      valid = false;
+    }
+
+    if (!valid) e.preventDefault();
+  });
+</script>
+
+<%- include('../layout/footer') %>
