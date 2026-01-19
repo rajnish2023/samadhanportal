@@ -27,5 +27,8 @@ const { ensureAuth } = require('./middlewares/authMiddleware');
 app.get('/user/dashboard', ensureAuth, (req, res) => {
   res.render('user/dashboard', { user: req.user }); 
 });
+app.get('/user/kyc', ensureAuth, (req, res) => {
+  res.render('user/kyc', { user: req.user });
+});
 
 app.listen(process.env.PORT, () => console.log('Server running'));

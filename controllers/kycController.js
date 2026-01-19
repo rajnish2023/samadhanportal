@@ -87,7 +87,7 @@ exports.submitKyc = async (req, res) => {
 
     await kyc.save();
 
-    res.redirect('/dashboard?kyc=success');
+    res.redirect('/user/dashboard?kyc=success');
 
   } catch (err) {
     console.error(err);
